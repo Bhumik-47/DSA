@@ -10,46 +10,43 @@
  */
 class Solution {
 public:
-    ListNode* reversel(ListNode*h){
-        ListNode*prev=NULL;
-        while(h){
-            ListNode*next=h->next;
-            h->next=prev;
-            prev=h;
-            h=next;
-        }
-        return h;
-    }
-    ListNode* getk(ListNode*temp, int k){
+    ListNode*getk(ListNode*t,int k){
         k-=1;
-        while(temp && k>0){
-            temp=temp->next;
-            k--;
+        while(t&&k){t=t->next; k--;}
+    return t;
+    }
+    ListNode* reverse(ListNode*t){
+        ListNode*prev=NULL;
+        ListNode*curr=t;
+        while(curr){
+            ListNode*nxt=curr->next;
+            curr->next=prev;
+            prev=curr;
+            curr=nxt;
         }
-        return temp;
+        return prev;
     }
     ListNode* reverseKGroup(ListNode* head, int k) {
-        ListNode*temp=head;
-        ListNode*prevp=NULL;
+        ListNode*temp=head; ListNode*prevpointer=NULL;
         while(temp){
-        ListNode*kth=getk(temp,k);
-        if(kth==nullptr){
-        if(prevp){
-            prevp->next=temp;
-        }
-            break;
-        
-        }
-        ListNode*nextp=kth->next;
-        kth->next=NULL;
-        reversel(temp);
-        if(temp==head){
-            head=kth;
-        }else
-        prevp->next=kth;
-        prevp=temp;
-        temp=nextp;
-        
+            ListNode*kth=getk(temp,k);
+            if(kth==NULL){
+                if(prevpointer){
+                    prevpointer->next=temp;
+                }
+                break;
+            }
+            ListNode*nextp=kth->next;
+            kth->next=NULL;
+            reverse(temp);
+            if(temp==head){
+                head=kth;
+            }
+            else{
+                prevpointer->next=kth;
+            }
+            prevpointer=temp;
+            temp=nextp;
         }
         return head;
     }
