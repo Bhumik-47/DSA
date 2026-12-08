@@ -1,32 +1,26 @@
 class Solution {
 public:
-    void dfs(int i,vector<bool>&vis, vector<vector<int>>&adj){
-        vis[i]=1;
-        for(int j:adj[i]){
-            if(vis[j]==0)
-            dfs(j,vis,adj);
-        }
+void bfs(int node,vector<int>&vis,vector<vector<int>>& isC){
+    int n=isC.size();
+    vis[node]=1;
+    queue<int>q;
+    q.push(node);
+    while(!q.empty()){
+    int nodeo=q.front(); q.pop();
+    for(int j=0;j<n;j++){
+        if(isC[nodeo][j]){
+        if(!vis[j]){
+        vis[j]=1;
+        q.push(j);} }
     }
-    int findCircleNum(vector<vector<int>>& isConnected) {
-        int n=isConnected.size();
-        vector<bool>vis(n,0);
-        vector<vector<int>>adj(n);
+    }
+}
+    int findCircleNum(vector<vector<int>>& isC) {//1 1 0
+        int n=isC.size();                        //1 1 0
+        vector<int>vis(n,0); int a=0;            //0 0 1
         for(int i=0;i<n;i++){
-            for(int j=0;j<n;j++){
-                if(isConnected[i][j] && i!=j){
-                adj[i].push_back(j);
-                adj[j].push_back(i);
-                }
-            }
+            if(vis[i]==0){a+=1; bfs(i,vis,isC);}
         }
-        int a=0;
-        for(int i=0;i<n;i++){
-            if(vis[i]==0){
-                a++;
-                dfs(i,vis,adj);
-            }
-        }
-        
         return a;
     }
 };
